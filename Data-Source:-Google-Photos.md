@@ -42,7 +42,7 @@ token_url = "https://accounts.google.com/o/oauth2/token"
 
 ## Caveats
 
-- [Location data is stripped](https://github.com/mholt/photobak/issues/20). Photos are downloaded with their full EXIF metadata except for latitude and longitude. This is unfortunate. We recommend augmenting your timeline with [Google Location History](https://github.com/mholt/timeliner/wiki/Google-Location-History) to add location data.
+- [Location data is stripped](https://github.com/mholt/photobak/issues/20). Photos are downloaded with their full EXIF metadata except for latitude and longitude. This is unfortunate. We recommend augmenting your timeline with [Google Location History](https://github.com/mholt/timeliner/wiki/Data-Source:-Google-Location-History) to add location data.
 
 - If photos are changed on Google Photos after being added to your timeline, there is no way to download those changes without a full `-reprocess` flag. Even after a photo is edited in Google Photos, only the current edit  available. No version information is provided.
 
