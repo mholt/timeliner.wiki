@@ -33,6 +33,8 @@ client_secret = "YOUR_APP_SECRET"
 auth_url = "https://accounts.google.com/o/oauth2/auth"
 token_url = "https://accounts.google.com/o/oauth2/token"
 </code></pre>
+     </td>
+   </tr>
 </table>
 
 ## Creating OAuth2 App Credentials
