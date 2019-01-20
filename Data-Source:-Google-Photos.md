@@ -1,4 +1,4 @@
-This data source adds your photos and videos from Google Photos.
+This data source adds your photos, videos, and albums from Google Photos.
 
 <table>
   <tr>
@@ -42,11 +42,29 @@ token_url = "https://accounts.google.com/o/oauth2/token"
 (TODO: Instructions for how to create an OAuth2 app in the Google Developer Console)
 
 
+## Adding your photos and videos
+
+First, make sure you've added your Google Photos account:
+
+```
+$ timeliner add-account google_photos/you@gmail.com
+```
+
+Then get all your content:
+
+```
+$ timeliner get-all google_photos/you@gmail.com
+```
+
+Timeliner will concurrently get all your photos and videos from your feed in reverse-chronological order while iterating all albums and grouping items into them on your timeline.
+
 ## Caveats
 
 - [Location data is stripped](https://github.com/mholt/photobak/issues/20). Photos are downloaded with their full EXIF metadata except for latitude and longitude. This is unfortunate. We recommend augmenting your timeline with [Google Location History](https://github.com/mholt/timeliner/wiki/Data-Source:-Google-Location-History) to add location data.
 
 - If photos are changed on Google Photos after being added to your timeline, there is no way to download those changes without a full `-reprocess` flag. Even after a photo is edited in Google Photos, only the current edit  available. No version information is provided.
+
+- Album enrichments are not available.
 
 ----------------
 
