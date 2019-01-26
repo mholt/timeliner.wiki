@@ -1,6 +1,6 @@
 Data sources are how Timeliner creates and configures Clients, which are used to list the items on the data source.
 
-Create a package in the `datasources` folder named after the data source you are implementing. Typically the package name will be the data source ID but without underscores. For example, `google_location` would be `package googlelocation`. (It's like echolocation but through Google...)
+Create a package in the `datasources` folder named after the data source you are implementing. Typically the package name will be the data source ID but without underscores. For example, `google_location` would be `package googlelocation`. (It's like echolocation but through Google... get it?) The folder name should be the same as the package name.
 
 It is conventional to:
 
