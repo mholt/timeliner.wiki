@@ -48,7 +48,7 @@ $ timeliner import /path/to/twitter-archive.zip twitter/you
 
 ## Caveats
 
-- The Twitter API is not yet supported. (Contributions welcome!) Even when we do get support, it will only be able to download the last ~3K tweets due to API limitations, so downloading historical data through the import file will still be necessary at first.
+- The Twitter API is only able to download the last ~3K tweets due to API restrictions, so downloading historical data through the import file will still be necessary at first.
 
 - Twitter archives significantly downgrade the quality and resolution of images. TODO: We may be able to try accessing the full image over the network from its URL, if it still exists online, but I'm not sure if they're any higher-res.
 
