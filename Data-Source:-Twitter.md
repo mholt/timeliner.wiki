@@ -14,7 +14,7 @@ By default, retweets are not stored, but they can be enabled with `-twitter-retw
   </tr>
   <tr>
     <td><b>Listing Mode</b></td>
-    <td>⬜️ Download via API<br>✅ Import from file</td>
+    <td>✅ Download via API<br>✅ Import from file</td>
   </tr>
   <tr>
     <td><b>Data Source ID</b></td>
