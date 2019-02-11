@@ -1,4 +1,4 @@
-This data source adds your tweets and media from Twitter to your timeline.
+This data source adds your tweets and media from Twitter to your timeline. The username you specify for this service MUST be your Twitter screen name.
 
 By default, only top-level tweets (not replies) are stored, but storing replies can be enabled with `-twitter-replies`.
 
