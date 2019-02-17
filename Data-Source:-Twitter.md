@@ -52,7 +52,7 @@ token_url = "https://api.twitter.com/oauth2/token"
 
 ## Importing your Twitter data
 
-If you haven't done so already, add your Twitter account (you must use your screen name):
+If you haven't done so already, add your Twitter account (**you must use your screen name**):
 
 ```
 $ timeliner add-account twitter/you
@@ -68,9 +68,9 @@ $ timeliner import /path/to/twitter-archive.zip twitter/you
 
 After you've imported your Twitter data from the archive (not required, but might be the only way to get all your older content), you can use the API.
 
-_TODO: Instructions for creating a Twitter API app on the Twitter Developer site, then getting a client ID and secret._
+First you'll need to make a Twitter API "app" to get credentials to access their API. [Instructions here](https://github.com/mholt/timeliner/wiki/OAuth:-Twitter).
 
-Once your credentials are in your config file, get the latest data:
+Once your app credentials are in your config file, get the latest data:
 
 ```
 $ timeliner get-latest twitter/you
