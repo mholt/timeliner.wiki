@@ -1,8 +1,10 @@
 This data source adds your tweets and media from Twitter to your timeline. The username you specify for this service MUST be your Twitter screen name.
 
-By default, only top-level tweets (not replies) are stored, but storing replies can be enabled with `-twitter-replies`.
+By default, replies to tweets other than your own are NOT stored, but you can include all your other reply tweets with the `-twitter-replies` flag.
 
-By default, retweets are not stored, but they can be enabled with `-twitter-retweets`.
+By default, retweets are NOT stored, but you can enable these with the `-twitter-retweets` flag.
+
+**Important note:** The Twitter API severely limits how far back in time or number of tweets it can go (for free). I recommend first importing your entire Twitter timeline to date with a Twitter data archive that you can export from your Twitter account, and then using `get-latest` to use the API thereafter.
 
 <table>
   <tr>
@@ -22,8 +24,22 @@ By default, retweets are not stored, but they can be enabled with `-twitter-retw
   </tr>
   <tr>
     <td><b>Authentication</b></td>
-    <td>None</td>
+    <td>OAuth2</td>
   </tr>
+  <tr>
+    <td><b>OAuth2 Provider ID</b></td>
+    <td><code>twitter</code></td>
+  </tr>
+  <tr>
+    <td><b>OAuth2 App Config</b></td>
+    <td>
+       <pre><code>[oauth2.providers.twitter]
+client_id = "YOUR_APP_CONSUMER_API_KEY"
+client_secret = "YOUR_APP_CONSUMER_API_SECRET"
+token_url = "https://api.twitter.com/oauth2/token"
+</code></pre>
+     </td>
+   </tr>
 </table>
 
 ## Obtaining the data file from Twitter
@@ -34,7 +50,7 @@ By default, retweets are not stored, but they can be enabled with `-twitter-retw
 
 ## Importing your Twitter data
 
-If you haven't done so already, add your Twitter account:
+If you haven't done so already, add your Twitter account (you must use your screen name):
 
 ```
 $ timeliner add-account twitter/you
@@ -46,11 +62,27 @@ Then just import the .zip file:
 $ timeliner import /path/to/twitter-archive.zip twitter/you
 ```
 
+## Getting your Twitter data from the API
+
+After you've imported your Twitter data from the archive (not required, but might be the only way to get all your older content), you can use the API.
+
+_TODO: Instructions for creating a Twitter API app on the Twitter Developer site, then getting a client ID and secret._
+
+Once your credentials are in your config file, get the latest data:
+
+```
+$ timeliner get-latest twitter/you
+```
+
+Of course, you can also use `get-all` but if you've already imported all your data to this point, `get-latest` will have the same net effect and will finish sooner.
+
 ## Caveats
 
 - The Twitter API is only able to download the last ~3K tweets due to API restrictions, so downloading historical data through the import file will still be necessary at first.
 
-- Twitter archives significantly downgrade the quality and resolution of images. TODO: We may be able to try accessing the full image over the network from its URL, if it still exists online, but I'm not sure if they're any higher-res.
+- If your screen name changes, I'm not quite sure what will happen. We would use the unchanging user ID instead, except Twitter doesn't really expose that except through the API.
+
+- Twitter archives significantly downgrade the quality and resolution of images. TODO: We may be able to try accessing the full image over the network from its URL, if it still exists online, but I'm not sure if they're actually any higher-res.
 
 ----------------
 
