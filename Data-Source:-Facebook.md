@@ -39,12 +39,12 @@ token_url = "https://graph.facebook.com/v3.2/oauth/access_token"
 
 ## Creating OAuth2 App Credentials
 
-(TODO: Instructions for how to create an OAuth2 app in the Facebook Dev admin panel)
+[See instructions here](https://github.com/mholt/timeliner/wiki/OAuth:-Facebook) for creating a Facebook Developer app and getting client credentials to put in your config file.
 
 
 ## Adding your Facebook data
 
-First, add your Facebook account if you haven't already (you will need a browser to authenticate with):
+Then, add your Facebook account if you haven't already (you will need a browser to authenticate with):
 
 ```
 $ timeliner add-account facebook/you
