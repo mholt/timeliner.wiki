@@ -6,6 +6,8 @@ By default, retweets are NOT stored, but you can enable these with the `-twitter
 
 **Important note:** The Twitter API severely limits how far back in time or number of tweets it can go (for free). I recommend first importing your entire Twitter timeline to date with a Twitter data archive that you can export from your Twitter account, and then using `get-latest` to use the API thereafter.
 
+Note that inline links will be expanded from their `t.co` form into the full URL. Also, embedded tweets (tweets which are linked to) are added to the timeline as separate items, but with a "quotes" relationship joining the two.
+
 <table>
   <tr>
     <th colspan="2">Twitter</th>
