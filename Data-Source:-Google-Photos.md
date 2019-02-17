@@ -39,12 +39,12 @@ token_url = "https://accounts.google.com/o/oauth2/token"
 
 ## Creating OAuth2 App Credentials
 
-(TODO: Instructions for how to create an OAuth2 app in the Google Developer Console)
+[See instructions here](https://github.com/mholt/timeliner/wiki/OAuth:-Google) for creating a Google Developers project, getting app credentials, and enabling the API.
 
 
 ## Adding your photos and videos
 
-First, make sure you've added your Google Photos account:
+Then, make sure you've added your Google Photos account:
 
 ```
 $ timeliner add-account google_photos/you@gmail.com
