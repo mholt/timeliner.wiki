@@ -7,7 +7,16 @@ It is conventional to:
 - Export the constants `DataSourceName` and `DataSourceID`
 - Name the type that implements `timeliner.Client` also `Client`
 
-Here is a template file to get you started:
+Here are links to relevant godoc documentation you will need to know:
+
+- [`package timeliner`](https://godoc.org/github.com/mholt/timeliner)
+- [`type DataSource`](https://godoc.org/github.com/mholt/timeliner#DataSource)
+- [`type Client`](https://godoc.org/github.com/mholt/timeliner#Client) (interacts with the data source; simply has to list items)
+- [`type Item`](https://godoc.org/github.com/mholt/timeliner#Item) (the "meat and potatoes")
+- [`type ItemGraph`](https://godoc.org/github.com/mholt/timeliner#ItemGraph) (relationships between items)
+- [`type Collection`](https://godoc.org/github.com/mholt/timeliner#Collection) (any grouping of items)
+
+And here is a template file to get you started:
 
 ```go
 // Package ____ implements a Timeliner data source for ____. (TODO)
