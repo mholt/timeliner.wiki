@@ -119,3 +119,4 @@ func (item myItem) Location() (*timeliner.Location, error) {
 	return nil, nil
 }
 ```
+Once your new package is ready, you will need to import it in the ``main.go`` file to "plug it in".
