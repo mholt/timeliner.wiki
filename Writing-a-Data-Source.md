@@ -6,6 +6,7 @@ It is conventional to:
 
 - Export the constants `DataSourceName` and `DataSourceID`
 - Name the type that implements `timeliner.Client` also `Client`
+- Avoid adding large dependencies, e.g. API client libraries are often unnecessary/cumbersome
 
 Here are links to relevant godoc documentation you will need to know:
 
