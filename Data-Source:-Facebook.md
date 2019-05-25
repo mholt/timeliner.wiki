@@ -60,7 +60,7 @@ Timeliner will download all the Facebook posts from your feed that it can find, 
 
 ## Caveats
 
-- According to Facebook's current docs, OAuth2 authorization expires after 3 months of Facebook account inactivity. Log into your Facebook account once in a while if Timeliner still needs access to download your data.
+- According to Facebook's current docs, OAuth2 authorization expires after 3 months of Facebook account inactivity. After 3 months, you will have to reauthenticate. To do this, go to your Facebook account, then Settings -> Apps and Websites -> Expired, then find your app and renew it. Then you will have to run `timeliner reauth facebook/you` (replacing "you" with your account name, as usual). After that, operations should succeed for another 3 months. **I'd love to find a way to not require this, if anyone knows please contribute!**
 
 - Video listings seem to be incomplete, and it is unclear why not all videos show up in API responses. (Help?)
 
