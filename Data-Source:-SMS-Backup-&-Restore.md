@@ -30,7 +30,7 @@ This data source adds your SMS (text) and MMS (multimedia/group) messages from e
 
 ## Importing "SMS Backup & Restore" data
 
-If you haven't done so already, add your account. The username must be your phone number (it will be standardized under the hood):
+If you haven't done so already, add your account. The username must be your phone number (it will be standardized under the hood, but I recommend using only numbers anyway):
 
 ```
 $ timeliner add-account smsbackuprestore/1234567890
