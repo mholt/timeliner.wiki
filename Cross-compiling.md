@@ -6,10 +6,10 @@ I learned mostly from https://blog.filippo.io/easy-windows-and-linux-cross-compi
 
 ## On Mac:
 
-Install musl for Linux; include support for hardware-float ARM (Raspberry Pi):
+Install musl for Linux; include support for hardware-float ARM (Raspberry Pi) and 64-bit ARM (why not):
 
 ```
-$ brew install FiloSottile/musl-cross/musl-cross --with-arm-hf
+$ brew install FiloSottile/musl-cross/musl-cross --with-arm-hf --with-aarch64
 ```
 
 (Wait about 85 minutes!! Better be plugged in!)
