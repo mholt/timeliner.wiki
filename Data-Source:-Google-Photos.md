@@ -69,7 +69,7 @@ To get only the new items that are at least 10 days old (giving you time to dele
 $ timeliner -end -240h get-latest google_photos/you@gmail.com
 ```
 
-### API Caveats
+### Caveats with the API
 
 - [Location data is stripped](https://github.com/mholt/timeliner/issues/38). Photos are downloaded with their full EXIF metadata except for latitude and longitude. This is unfortunate. We recommend augmenting your timeline with [Google Location History](https://github.com/mholt/timeliner/wiki/Data-Source:-Google-Location-History) to add location data. Alternatively, use the Google Takeout method of importing your photos, but **do not use both the Google Photos API and Takeout to fill your timeline**. Google Takeout archives include files uploaded in original quality and location metadata.
 
@@ -97,7 +97,7 @@ $ timeliner import /path/to/takeout.zip google_photos/you@gmail.com
 
 This will use quite a bit of CPU and probably take several minutes.
 
-### Caveats
+### Caveats with Takeout
 
 - Takeout does not provide any IDs, so we have to invent our own when storing them on your timeline. This means Timeliner cannot deduplicate across the API and Takeout, so you should not use both methods.
 
