@@ -29,10 +29,10 @@ Altitude, velocity, and direction metadata -- when available -- is also preserve
 ## Obtaining the data file from Google
 
 1. Go to https://takeout.google.com/
-2. Click "Select None" then scroll down to Location History.
+2. Click "Deselect All" then scroll down to Location History.
 3. Enable Location History (JSON format).
 4. Scroll down and click Next.
-6. The other options are up to you. Click Create Archive.
+5. The other options are up to you. Click "Create export".
 
 After you download your archive, extract it so the JSON file is on your disk.
 
