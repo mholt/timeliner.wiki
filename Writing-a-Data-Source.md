@@ -10,12 +10,12 @@ It is conventional to:
 
 Here are links to relevant godoc documentation you will need to know:
 
-- [`package timeliner`](https://godoc.org/github.com/mholt/timeliner)
-- [`type DataSource`](https://godoc.org/github.com/mholt/timeliner#DataSource)
-- [`type Client`](https://godoc.org/github.com/mholt/timeliner#Client) (interacts with the data source; simply has to list items)
-- [`type Item`](https://godoc.org/github.com/mholt/timeliner#Item) (the "meat and potatoes")
-- [`type ItemGraph`](https://godoc.org/github.com/mholt/timeliner#ItemGraph) (relationships between items)
-- [`type Collection`](https://godoc.org/github.com/mholt/timeliner#Collection) (any grouping of items)
+- [`package timeliner`](https://pkg.go.dev/github.com/mholt/timeliner)
+- [`type DataSource`](https://pkg.go.dev/github.com/mholt/timeliner#DataSource)
+- [`type Client`](https://pkg.go.dev/github.com/mholt/timeliner#Client) (interacts with the data source; simply has to list items)
+- [`type Item`](https://pkg.go.dev/github.com/mholt/timeliner#Item) (the "meat and potatoes")
+- [`type ItemGraph`](https://pkg.go.dev/github.com/mholt/timeliner#ItemGraph) (relationships between items)
+- [`type Collection`](https://pkg.go.dev/github.com/mholt/timeliner#Collection) (any grouping of items)
 
 And here is a template file to get you started:
 
@@ -61,7 +61,7 @@ func init() {
 type Client struct{}
 
 // ListItems lists items from the data source.
-func (c *Client) ListItems(ctx context.Context, itemChan chan<- *timeliner.ItemGraph, opt timeliner.Options) error {
+func (c *Client) ListItems(ctx context.Context, itemChan chan<- *timeliner.ItemGraph, opt timeliner.ListingOptions) error {
 	defer close(itemChan)
 
 	// TODO: read the godoc for the timeliner.Client interface and
