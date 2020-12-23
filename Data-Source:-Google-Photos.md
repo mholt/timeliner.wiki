@@ -1,6 +1,6 @@
 This data source adds your photos, videos, and albums from Google Photos.
 
-This source supports both the Google Photos API for regular automated pulls, and also importing from Google Takeout archives. **Do not mix both modes in your timeline.** Unfortunately, the Takeout archives do not include any IDs, so it is practically impossible to deduplicate any items or albums. Using both the API and Takeout could potentially duplicate your entire library. So which should you choose? It depends. If you want regular, automated, incremental downloads, and you don't care about the location metadata (GPS EXIF), use the API. If you want location metadata and/or your original uploads, you will need to use Google Takeout, because the API strips those things. However, imports from Takeout cannot be easily automated.
+It supports both the Google Photos API for regular automated pulls, and also importing from Google Takeout archives. You can also do both, but **you must enable [soft merging](https://github.com/mholt/timeliner#merging) if you do,** otherwise you risk duplicating your entire library locally!
 
 <table>
   <tr>
@@ -39,8 +39,41 @@ token_url = "https://accounts.google.com/o/oauth2/token"
    </tr>
 </table>
 
+## API vs. Takeout
 
-## Creating OAuth2 App Credentials
+To fill your timeline, you can use the [Google Photos API](https://developers.google.com/photos/), [Google Takeout](https://takeout.google.com/), or both.
+
+**Using the API:**
+
+- Can schedule regular pulls with `get-latest` for reliable, efficient downloading
+- Does NOT have location data (coordinates are also stripped from EXIF)
+
+**Using Google Takeout:**
+
+- Manual process of downloading archive and using `import`
+- Does NOT have IDs (soft merging required if using with the API!)
+- Includes location data
+
+**Using both:**
+
+- Regular automated pulls with the API, then occasional manual imports from Google Takeout archives
+- You get all the metadata from the API as well as location data from Takeout
+- **[SOFT MERGING](https://github.com/mholt/timeliner#merging) REQUIRED**
+
+To use both, you must enable soft merging then and forever after, otherwise your entire library may be duplicated!
+
+For API commands, I like to use `-merge=soft,id,file,meta` because I prefer the API's IDs (Takeout does not give any IDs at all), data file (it is compressed but still high-fidelity), and metadata (it is richer).
+
+For import commands, I use `-merge=soft` because I only use it to add the missing location data.
+
+Note how both commands require soft merging, not just one or the other. If you forget to enable soft merging, you could duplicate your library!
+
+
+## Adding your photos and videos via the API
+
+You will need to create OAuth2 app credentials and then you can schedule regular, automated pulls.
+
+### Creating OAuth2 App Credentials
 
 [See instructions here](https://github.com/mholt/timeliner/wiki/OAuth:-Google) for creating a Google Developers project, getting app credentials, and enabling the API.
 
@@ -50,10 +83,9 @@ Once you have written your config file, then add your Google Photos account (onl
 $ timeliner add-account google_photos/you@gmail.com
 ```
 
+### Pulling from the API
 
-## Adding your photos and videos via the API
-
-_NOTE: Do not use this method if you have already used Google Takeout to import from Google Photos._
+_NOTE: Be sure to configure soft merging if you have also used Google Takeout to import from Google Photos._
 
 To get all your content:
 
@@ -61,9 +93,9 @@ To get all your content:
 $ timeliner get-all google_photos/you@gmail.com
 ```
 
-Timeliner will concurrently get all your photos and videos from your feed in reverse-chronological order while iterating all albums and grouping items into them on your timeline.
+Timeliner will concurrently get all your photos and videos from your feed in reverse-chronological order while iterating all albums and grouping items into them on your timeline. You can use flags to customize this behavior.
 
-To get only the new items that are at least 10 days old (giving you time to delete unwanted photos before they are archived locally):
+Alternatively, to get only the new items that are at least 10 days old (giving you time to delete unwanted photos before they are saved locally):
 
 ```
 $ timeliner -end -240h get-latest google_photos/you@gmail.com
@@ -71,7 +103,7 @@ $ timeliner -end -240h get-latest google_photos/you@gmail.com
 
 ### Caveats with the API
 
-- [Location data is stripped](https://github.com/mholt/timeliner/issues/38). Photos are downloaded with their full EXIF metadata except for latitude and longitude. This is unfortunate. We recommend augmenting your timeline with [Google Location History](https://github.com/mholt/timeliner/wiki/Data-Source:-Google-Location-History) to add location data. Alternatively, use the Google Takeout method of importing your photos, but **do not use both the Google Photos API and Takeout to fill your timeline**. Google Takeout archives include files uploaded in original quality and location metadata.
+- [Location data is stripped](https://github.com/mholt/timeliner/issues/38). Photos are downloaded with their full EXIF metadata except for latitude and longitude. This is unfortunate. I recommend augmenting your timeline with [Google Location History](https://github.com/mholt/timeliner/wiki/Data-Source:-Google-Location-History) to add location data OR use the Google Takeout method of importing your photos, but be sure you enable [soft merging](https://github.com/mholt/timeliner#merging) if you do! Google Takeout archives include files uploaded in original quality and original location metadata.
 
 - If photos are changed on Google Photos after being added to your timeline, there is no way to download those changes without a full `-reprocess` flag. Even after a photo is edited in Google Photos, only the current edit is available. No version information is provided.
 
@@ -81,7 +113,7 @@ $ timeliner -end -240h get-latest google_photos/you@gmail.com
 
 ## Adding your photos and videos via Google Takeout
 
-_NOTE: Do not use this method if you have already used the API to import from Google Photos._
+_NOTE: Be sure to configure soft merging if you have also used the Google Photos API to fill your timeline._
 
 1. Go to https://takeout.google.com/
 2. Click "Deselect all" then scroll down to Google Photos.
@@ -99,7 +131,7 @@ This will use quite a bit of CPU and probably take several minutes.
 
 ### Caveats with Takeout
 
-- Takeout does not provide any IDs, so we have to invent our own when storing them on your timeline. This means Timeliner cannot deduplicate across the API and Takeout, so you should not use both methods.
+- Takeout does not provide any IDs, so we have to invent our own when storing them on your timeline. This means Timeliner cannot deduplicate across the API and Takeout, so you have to enable soft merging if you use both!
 
 - Limited metadata is available via Takeout, however full EXIF data (as far as I can observe) has been preserved in the downloaded photos.
 
